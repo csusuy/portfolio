@@ -1,12 +1,4 @@
 
-/* 1. 웹사이트 공통 디자인 변수 */
-:root {
-    --main-color: #6366f1;
-    --text-color: #1e293b;
-    --background-color: #f8fafc;
-    --section-color: #ffffff;
-    --spacing: 80px;
-}
 /* 웹사이트 공통 디자인 변수 */
 :root {
     /* 색상 변수 */
@@ -17,13 +9,13 @@
 
     /* 폰트 변수 */
     --main-font: Arial, sans-serif;
-    --heading-font-size: 32px;
+    --heading-font-size: 28px;
     --body-font-size: 16px;
 
-    /* 여백 변수 */
-    --spacing: 80px;
+    /* 모바일 우선 여백 */
+    --spacing: 40px;
+    --side-spacing: 5%;
 }
-
 /* 2. 모든 요소의 기본 설정 */
 * {
     margin: 0;
@@ -74,7 +66,7 @@ nav a {
 
 /* 5. 모든 섹션 공통 설정 */
 section {
-    padding: var(--spacing) 8%;
+    padding: var(--spacing) var(--side-spacing);
     min-height: 250px;
 }
 
@@ -696,5 +688,22 @@ section {
     .filter-button {
         padding: 9px 16px;
         font-size: 13px;
+    }
+}
+/* 태블릿 화면 */
+@media (min-width: 768px) {
+    :root {
+        --spacing: 60px;
+        --side-spacing: 6%;
+        --heading-font-size: 30px;
+    }
+}
+
+/* 데스크톱 화면 */
+@media (min-width: 1024px) {
+    :root {
+        --spacing: 80px;
+        --side-spacing: 8%;
+        --heading-font-size: 32px;
     }
 }
