@@ -1,3 +1,10 @@
+// 애플리케이션 중앙 상태 관리 객체
+const STATE = {
+    menuOpen: false,
+    theme: localStorage.getItem("theme") || null,
+    repositories: [],
+    selectedLanguage: "all"
+};
 
 // 햄버거 버튼 선택
 const menuToggle = document.querySelector(".menu-toggle");
@@ -9,7 +16,9 @@ const navMenu = document.querySelector(".nav-menu");
 menuToggle.addEventListener("click", () => {
 
     // 메뉴 열기 / 닫기
-    const isOpen = navMenu.classList.toggle("active");
+    STATE.menuOpen = navMenu.classList.toggle("active");
+
+    const isOpen = STATE.menuOpen;
 
     // 메뉴 상태를 HTML에 알려주기
     menuToggle.setAttribute("aria-expanded", isOpen);
@@ -32,6 +41,7 @@ navLinks.forEach((link) => {
 
         // 메뉴 닫기
         navMenu.classList.remove("active");
+        STATE.menuOpen = false;
 
         // 접근성 상태 변경
         menuToggle.setAttribute("aria-expanded", "false");
@@ -62,29 +72,24 @@ if (savedTheme) {
 themeToggle.addEventListener("click", () => {
 
     // 현재 테마 확인
-    const currentTheme = document.documentElement.getAttribute("data-theme");
+    const currentTheme = STATE.theme ||
+        document.documentElement.getAttribute("data-theme") ||
+        "light";
 
     // 테마 전환
-    if (currentTheme === "dark") {
+    STATE.theme = currentTheme === "dark" ? "light" : "dark";
 
-        document.documentElement.setAttribute("data-theme", "light");
-        themeToggle.textContent = "🌙";
+    // 화면에 테마 적용
+    document.documentElement.setAttribute("data-theme", STATE.theme);
 
-        // 라이트 모드 저장
-        localStorage.setItem("theme", "light");
+    // 버튼 아이콘 변경
+    themeToggle.textContent =
+        STATE.theme === "dark" ? "☀️" : "🌙";
 
-    } else {
-
-        document.documentElement.setAttribute("data-theme", "dark");
-        themeToggle.textContent = "☀️";
-
-        // 다크 모드 저장
-        localStorage.setItem("theme", "dark");
-
-    }
+    // 로컬스토리지 저장
+    localStorage.setItem("theme", STATE.theme);
 
 });
-
 
 // 스크롤 탑 버튼 선택
 const scrollTopButton = document.querySelector(".scroll-top");
@@ -192,8 +197,8 @@ const validateField = (input) => {
 
         errorElement.textContent =
             input.id === "name" ? "이름을 입력해 주세요." :
-            input.id === "email" ? "이메일을 입력해 주세요." :
-            "메시지를 입력해 주세요.";
+                input.id === "email" ? "이메일을 입력해 주세요." :
+                    "메시지를 입력해 주세요.";
 
         return false;
     }
@@ -308,7 +313,7 @@ const fetchGitHubProjects = async () => {
         // JSON 데이터 변환
         const repositories = await response.json();
         // 저장소 데이터를 전역에서 사용할 수 있도록 저장
-        window.githubRepositories = repositories;
+        STATE.repositories = repositories;
 
         // 저장소가 없는 경우
         if (repositories.length === 0) {
@@ -378,7 +383,7 @@ const filterButtons = document.querySelectorAll(".filter-button");
 const filterProjects = (language) => {
 
     // 전체 프로젝트 데이터 가져오기
-    const repositories = window.githubRepositories || [];
+    const repositories = STATE.repositories;
 
     // 선택한 언어에 맞는 프로젝트만 추출
     const filteredRepositories = language === "all"
@@ -431,7 +436,9 @@ projectFilters.addEventListener("click", (event) => {
     if (!button || !projectFilters.contains(button)) return;
 
     // 클릭한 버튼의 언어 가져오기
-    const language = button.dataset.language;
+    STATE.selectedLanguage = button.dataset.language;
+
+    const language = STATE.selectedLanguage;
 
     // 모든 버튼의 active 제거
     filterButtons.forEach((item) => {
