@@ -168,65 +168,82 @@ sections.forEach((section) => {
 });
 
 
+
 // Contact 폼 선택
 const contactForm = document.querySelector("#contact-form");
+
+// 입력 요소 선택
+const nameInput = document.querySelector("#name");
+const emailInput = document.querySelector("#email");
+const messageInput = document.querySelector("#message");
+
+// 이메일 형식 검사
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+// 개별 입력값 검사 함수
+const validateField = (input) => {
+
+    const value = input.value.trim();
+    const errorElement = document.querySelector(`#${input.id}-error`);
+
+    errorElement.textContent = "";
+
+    if (value === "") {
+
+        errorElement.textContent =
+            input.id === "name" ? "이름을 입력해 주세요." :
+            input.id === "email" ? "이메일을 입력해 주세요." :
+            "메시지를 입력해 주세요.";
+
+        return false;
+    }
+
+    if (input.id === "email" && !emailPattern.test(value)) {
+
+        errorElement.textContent =
+            "올바른 이메일을 입력해 주세요.";
+
+        return false;
+    }
+
+    return true;
+};
+
+// 실시간 입력 검사
+[nameInput, emailInput, messageInput].forEach((input) => {
+
+    input.addEventListener("input", () => {
+
+        validateField(input);
+
+        document.querySelector("#form-success").textContent = "";
+
+    });
+
+});
 
 // 폼 제출 이벤트
 contactForm.addEventListener("submit", async (event) => {
 
-    // 기본 제출 동작 방지
     event.preventDefault();
 
-    // 입력값 가져오기
-    const name = document.querySelector("#name").value.trim();
-    const email = document.querySelector("#email").value.trim();
-    const message = document.querySelector("#message").value.trim();
-
-    // 에러 메시지 초기화
-    document.querySelector("#name-error").textContent = "";
-    document.querySelector("#email-error").textContent = "";
-    document.querySelector("#message-error").textContent = "";
     document.querySelector("#form-success").textContent = "";
 
-    let isValid = true;
+    // 모든 입력값 검사
+    const isNameValid = validateField(nameInput);
+    const isEmailValid = validateField(emailInput);
+    const isMessageValid = validateField(messageInput);
 
-    // 이름 검사
-    if (name === "") {
-        document.querySelector("#name-error").textContent =
-            "이름을 입력해 주세요.";
-        isValid = false;
-    }
-
-    // 이메일 검사
-    if (email === "") {
-        document.querySelector("#email-error").textContent =
-            "이메일을 입력해 주세요.";
-        isValid = false;
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        document.querySelector("#email-error").textContent =
-            "올바른 이메일을 입력해 주세요.";
-        isValid = false;
-    }
-
-    // 메시지 검사
-    if (message === "") {
-        document.querySelector("#message-error").textContent =
-            "메시지를 입력해 주세요.";
-        isValid = false;
-    }
-
-    // 유효성 검사 실패 시 종료
-    if (!isValid) {
+    if (!isNameValid || !isEmailValid || !isMessageValid) {
         return;
     }
 
-    // 전송 중 메시지
     const successMessage = document.querySelector("#form-success");
+
     successMessage.textContent = "문의 내용을 전송하고 있습니다...";
 
     try {
 
-        // Formspree로 데이터 전송
         const response = await fetch(contactForm.action, {
             method: "POST",
             body: new FormData(contactForm),
@@ -235,7 +252,6 @@ contactForm.addEventListener("submit", async (event) => {
             }
         });
 
-        // 전송 성공 여부 확인
         if (response.ok) {
 
             successMessage.textContent =
@@ -259,6 +275,7 @@ contactForm.addEventListener("submit", async (event) => {
     }
 
 });
+
 
 // GitHub 사용자 아이디
 const githubUsername = "csusuy";
