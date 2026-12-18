@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>나의 포트폴리오</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- 상단 영역 -->
+    <header>
+        <nav>
+            <h1>MY PORTFOLIO</h1>
+
+            <!-- 햄버거 버튼 -->
+            <button class="menu-toggle" aria-label="메뉴 열기" aria-expanded="false">
+                ☰
+            </button>
+
+            <button class="theme-toggle" aria-label="다크 모드 전환">
+                🌙
+            </button>
+
+            <!-- 네비게이션 메뉴 -->
+            <ul class="nav-menu">
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- 메인 콘텐츠 -->
+    <main>
+
+        <!-- Hero 영역 -->
+        <section id="hero">
+            <h2>안녕하세요!</h2>
+            <p id="typing-text">저는 성장하는 개발자입니다.</p>
+
+
+            <div class="hero-buttons">
+                <a href="#projects" class="hero-button">
+                    프로젝트 보기
+                </a>
+
+                <a href="#contact" class="hero-button">
+                    연락하기
+                </a>
+            </div>
+        </section>
+
+
+        <!-- 자기소개 -->
+        <section id="about">
+            <h2>About Me</h2>
+
+            <div class="about-content">
+
+                <!-- 프로필 이미지 -->
+                <img src="images/profile.jpg" alt="포트폴리오 프로필 사진" class="profile-image">
+
+                <!-- 자기소개 -->
+                <div class="about-text">
+                    <h3>안녕하세요!</h3>
+                    <p>
+                        저는 새로운 것을 배우고 도전하는 것을 좋아하는
+                        성장하는 개발자입니다.
+                    </p>
+                    <p>
+                        현재 HTML, CSS, JavaScript를 공부하며
+                        웹 개발 역량을 키우고 있습니다.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- 기술 스택 -->
+        <section id="skills">
+            <h2>Skills</h2>
+            <p>제가 배우고 있는 기술들을 소개합니다.</p>
+
+            <div class="skills-container">
+
+                <div class="skill-card">
+                    <h3>HTML</h3>
+                    <p>웹페이지의 구조를 만드는 언어</p>
+                </div>
+
+                <div class="skill-card">
+                    <h3>CSS</h3>
+                    <p>웹페이지의 디자인과 레이아웃을 담당</p>
+                </div>
+
+                <div class="skill-card">
+                    <h3>JavaScript</h3>
+                    <p>웹페이지에 동적인 기능을 추가</p>
+                </div>
+
+                <div class="skill-card">
+                    <h3>GitHub</h3>
+                    <p>코드 저장 및 프로젝트 관리</p>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- 프로젝트 -->
+        <section id="projects">
+            <h2>Projects</h2>
+            <p>GitHub에서 실제 프로젝트를 불러옵니다.</p>
+
+            <!-- 프로젝트 언어 필터 -->
+            <div class="project-filters">
+                <button class="filter-button active" data-language="all">
+                    전체
+                </button>
+
+                <button class="filter-button" data-language="JavaScript">
+                    JavaScript
+                </button>
+
+                <button class="filter-button" data-language="HTML">
+                    HTML
+                </button>
+
+                <button class="filter-button" data-language="CSS">
+                    CSS
+                </button>
+            </div>
+
+
+            <!-- GitHub 프로젝트 카드가 표시될 공간 -->
+            <div id="projects-container" class="projects-container">
+                <p>프로젝트를 불러오는 중...</p>
+            </div>
+        </section>
+
+
+
+        <!-- 연락처 -->
+        <section id="contact">
+            <h2>Contact</h2>
+
+            <form
+                id="contact-form"
+                action="https://formspree.io/f/moewndwn"
+                method="POST"
+            >
+
+                <div>
+                    <label for="name">이름</label>
+                    <input type="text" id="name" name="name" placeholder="이름을 입력하세요">
+                    <small class="error" id="name-error"></small>
+                </div>
+
+                <div>
+                    <label for="email">이메일</label>
+                    <input type="email" id="email" name="email" placeholder="이메일을 입력하세요">
+                    <small class="error" id="email-error"></small>
+                </div>
+
+                <div>
+                    <label for="message">메시지</label>
+                    <textarea id="message" name="message" placeholder="메시지를 입력하세요"></textarea>
+                    <small class="error" id="message-error"></small>
+                </div>
+
+                <button type="submit">보내기</button>
+
+                <p id="form-success"></p>
+
+            </form>
+        </section>
+
+    </main>
+
+    <!-- 하단 영역 -->
+    <footer>
+        <p>© 2026 My Portfolio. All rights reserved.</p>
+
+        <div class="social-links">
+            <a href="https://github.com/" target="_blank" rel="noopener noreferrer">
+                GitHub
+            </a>
+
+            <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">
+                LinkedIn
+            </a>
+        </div>
+    </footer>
+
+
+    <!-- 스크롤 탑 버튼 -->
+    <button class="scroll-top" aria-label="맨 위로 이동">
+        ↑
+    </button>
+
+
+</body>
+
+</html>
