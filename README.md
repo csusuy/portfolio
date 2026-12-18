@@ -37,3 +37,15 @@ https://csusuy.github.io/portfolio/
 ## 👤 Author
 
 GitHub: https://github.com/csusuy
+
+
+## 📸 Screenshots
+
+### Desktop
+![Desktop Screenshot](screenshots/portfolio-desktop.png)
+
+### Mobile
+![Mobile Screenshot](screenshots/portfolio-mobile.png)
+
+### Dark Mode
+![Dark Mode Screenshot](screenshots/portfolio-dark.png)
