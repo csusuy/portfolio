@@ -419,25 +419,30 @@ const filterProjects = (language) => {
 };
 
 // 버튼 클릭 이벤트 연결
-filterButtons.forEach((button) => {
+// 프로젝트 필터 컨테이너에 이벤트 위임 적용
+const projectFilters = document.querySelector(".project-filters");
 
-    button.addEventListener("click", () => {
+projectFilters.addEventListener("click", (event) => {
 
-        // 클릭한 버튼의 언어 가져오기
-        const language = button.dataset.language;
+    // 클릭한 요소가 필터 버튼인지 확인
+    const button = event.target.closest(".filter-button");
 
-        // 모든 버튼의 active 제거
-        filterButtons.forEach((item) => {
-            item.classList.remove("active");
-        });
+    // 필터 버튼이 아니면 종료
+    if (!button || !projectFilters.contains(button)) return;
 
-        // 클릭한 버튼에 active 추가
-        button.classList.add("active");
+    // 클릭한 버튼의 언어 가져오기
+    const language = button.dataset.language;
 
-        // 프로젝트 필터링 실행
-        filterProjects(language);
-
+    // 모든 버튼의 active 제거
+    filterButtons.forEach((item) => {
+        item.classList.remove("active");
     });
+
+    // 클릭한 버튼에 active 추가
+    button.classList.add("active");
+
+    // 프로젝트 필터링 실행
+    filterProjects(language);
 
 });
 
